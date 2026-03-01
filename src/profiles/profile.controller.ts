@@ -18,16 +18,13 @@ get(){
 //GET /profiles/:id
 @Get(':id')
 getById(@Param('id') id : string){
-    return {id}
+    return this.profileService.findById(id);
 }
 
 //POST /profiles
 @Post()
 create(@Body() createDto: CreateProfileDto){
-    return {
-        name: createDto.name,
-        description: createDto.description
-    }
+    return this.profileService.create(createDto);
 }
 
 //PUT /profiles/:id
