@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { CreateProfileDto } from './dto/create-profile.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
@@ -41,7 +41,12 @@ findAll(){
 }
 
 findById(id: string){
-    return this.profiles.find( x => x.id === id)
+    const matchingProfile = this.profiles.find( x => x.id === id);
+    if(!matchingProfile){
+        throw new NotFoundException(`Profile with ID ${id} not found.`);
+    }
+    return matchingProfile;
+
 }
 
 create(createDto: CreateProfileDto){
@@ -57,18 +62,31 @@ create(createDto: CreateProfileDto){
 
 update(id: string, updateDto: UpdateProfileDto ){
     const profileToUpdate = this.profiles.find( p => p.id === id);
-    if(!profileToUpdate){return;}
+    if(!profileToUpdate){throw new NotFoundException(`Profile with ID ${id} not found.`);}
 
-    if(updateDto.name){
-        profileToUpdate.name = updateDto.name
-    };
-    if(updateDto.description){
-        profileToUpdate.description=updateDto.description;
-    }
-    debugger;
+    profileToUpdate.name = updateDto.name;
+    profileToUpdate.description = updateDto.description
+
     return profileToUpdate;
 }
 
+
+removeWithFilter(id: string){
+    const matchingProfile = this.profiles.find(x => x.id === id);
+    if(!matchingProfile){throw new NotFoundException(`Profile with ID ${id} not found.`);}
+    this.profiles = this.profiles.filter(x => x.id !== id);
+}
+
+/*
+ Remove with splice
+*/
+removeWithSplice(id: string){
+    const matchingProfileIdx = this.profiles.findIndex(x => x.id === id);
+    if(matchingProfileIdx === -1){
+        throw new NotFoundException(`Profile with ID ${id} not found.`);
+    }
+    this.profiles.splice(matchingProfileIdx, 1);
+}
 
 
 

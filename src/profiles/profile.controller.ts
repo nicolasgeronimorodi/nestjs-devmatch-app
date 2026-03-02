@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Query, Param, Body, HttpCode, HttpStatus} from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Query, Param, Body, HttpCode, HttpStatus, NotFoundException} from '@nestjs/common';
 import {ProfileService} from './profile.service';
 import { CreateProfileDto } from './dto/create-profile.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
@@ -40,6 +40,7 @@ update(
 @Delete(':id')
 @HttpCode(HttpStatus.NO_CONTENT)
 delete(@Param('id') id: string){
+    this.profileService.removeWithFilter(id);
 }
 
 
