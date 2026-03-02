@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { CreateProfileDto } from './dto/create-profile.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
+import { profile } from 'console';
 
 
 @Injectable()
@@ -50,7 +52,21 @@ create(createDto: CreateProfileDto){
     }
     this.profiles.push(newProfile);
     return this.findById(newProfile.id);
-    
+ 
+}
+
+update(id: string, updateDto: UpdateProfileDto ){
+    const profileToUpdate = this.profiles.find( p => p.id === id);
+    if(!profileToUpdate){return;}
+
+    if(updateDto.name){
+        profileToUpdate.name = updateDto.name
+    };
+    if(updateDto.description){
+        profileToUpdate.description=updateDto.description;
+    }
+    debugger;
+    return profileToUpdate;
 }
 
 

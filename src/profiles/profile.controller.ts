@@ -33,10 +33,7 @@ update(
     @Param('id') id : string, 
     @Body() updateDto: UpdateProfileDto
     ){
-    return {
-        id: id,
-        ...updateDto
-    }
+    return this.profileService.update(id, updateDto);
 }
 
 //DELETE /profiles/:id
