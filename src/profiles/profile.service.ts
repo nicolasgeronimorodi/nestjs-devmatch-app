@@ -83,7 +83,7 @@ removeWithFilter(id: string){
 removeWithSplice(id: string){
     const matchingProfileIdx = this.profiles.findIndex(x => x.id === id);
     if(matchingProfileIdx === -1){
-        throw new NotFoundException(`Profile with ID ${id} not found.`);
+        throw new Error(`Profile with ID ${id} not found.`);
     }
     this.profiles.splice(matchingProfileIdx, 1);
 }
